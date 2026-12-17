@@ -1,0 +1,27 @@
+name: Test Prog2
+
+on:
+  push:
+    branches:
+      - prog2
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test workflow
+        run: echo "GitHub Actions funciona correctamente"
+
+      - name: Verificar archivos principales
+        run: |
+          echo "Verificando archivos principales..."
+          test -f index.html
+          test -f css/styles.css
+          echo "Archivos principales encontrados correctamente."
